@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أكاديمية عمر</title>
+<title>أكاديمية عمر للمدرسة</title>
 <style>
 *{box-sizing:border-box}
   body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(1000px 600px at 50% -10%,#1e293b,#020617 70%);color:#e2e8f0;text-align:center;padding:10px;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center}
@@ -42,8 +42,8 @@ button{padding:12px 25px;background:#f5c518;color:#000;border:none;border-radius
 <body>
 <div id="authBox">
 <div class="logo">🎓</div>
-  <h1>أكاديمية <span class="gold">عمر</span></h1>
-<p class="subtitle">بوابتك إلى التعلم التفاعلي</p>
+  <h1>أكاديمية <span class="gold">عمر</span> للمدرسة</h1>
+<p class="subtitle">بوابتك إلى التفوق في المدرسة</p>
 <label>البريد الإلكتروني</label>
 <input id="email" placeholder="الإيميل">
   <label>كلمة المرور</label>
@@ -95,17 +95,16 @@ import { getFirestore, collection, addDoc, getDocs, getDocsFromServer, getDoc, d
 import { initializeAppCheck, ReCaptchaEnterpriseProvider, getToken } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app-check.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDPYkjQ0PxgFIJkUUnmypCPx4ELK_JCpX8",
-  authDomain: "courses-by-omar.firebaseapp.com",
-  projectId: "courses-by-omar",
-  storageBucket: "courses-by-omar.firebasestorage.app",
-  messagingSenderId: "214835337564",
-  appId: "1:214835337564:web:f4ce4419eed0159a360999",
-  measurementId: "G-TRV95KED7H"
+  apiKey: "AIzaSyA-7vZt3dCgxDuLprt8S4Ke5Ddv2UWs0gw",
+  authDomain: "omar-school-academy.firebaseapp.com",
+  projectId: "omar-school-academy",
+  storageBucket: "omar-school-academy.firebasestorage.app",
+  messagingSenderId: "747470130681",
+  appId: "1:747470130681:web:5efe99cacdcc2773694128"
 };
 
 const app = initializeApp(firebaseConfig);
-let appCheck=null;try{appCheck=initializeAppCheck(app,{provider: new ReCaptchaEnterpriseProvider("6LeA9EouAAAAAA364tFsdjw9jTDed6vaz0U5wd60"),
+let appCheck=null;try{appCheck=initializeAppCheck(app,{provider: new ReCaptchaEnterpriseProvider("6Lf1sksuAAAAAPD84KZeeuocYm63sDPSPiK1s4H6"),
   isTokenAutoRefreshEnabled: true
 });}catch(e){console.error(e);}
 const auth = getAuth(app);
@@ -144,7 +143,7 @@ window.addCourse = async () => {
       loadCourses();
     }catch(e){msg.innerText=e.message;}
   }
-  const FSREST="https://firestore.googleapis.com/v1/projects/courses-by-omar/databases/(default)/documents";
+  const FSREST="https://firestore.googleapis.com/v1/projects/omar-school-academy/databases/(default)/documents";
   async function fsHeaders(){const idt=await auth.currentUser.getIdToken();let act={token:""};try{if(appCheck)act=await getToken(appCheck);}catch(e){}const h={Authorization:"Bearer "+idt};if(act.token)h["X-Firebase-AppCheck"]=act.token;return h;}
   async function restList(col,mask){const h=await fsHeaders();let out=[];let pt="";
                                     do{const r=await fetch(FSREST+"/"+col+"?pageSize=100&mask.fieldPaths="+mask+(pt?"&pageToken="+encodeURIComponent(pt):""),{headers:h});const j=await r.json();if(j.error)throw new Error(j.error.message||("HTTP "+r.status));(j.documents||[]).forEach(d=>out.push(d));pt=j.nextPageToken||"";}while(pt);return out;}
