@@ -19,7 +19,7 @@
   #msg{color:#fca5a5;font-size:14px;min-height:20px;margin:14px 0 0}
   .toggle{border-top:1px solid #1e293b;margin-top:20px;padding-top:16px;color:#94a3b8;font-size:14px}
   .note{background:rgba(245,197,66,.07);border:1px solid rgba(245,197,66,.3);color:#fde68a;border-radius:11px;padding:10px;font-size:13px;margin-top:18px}
-  #studentBox,#adminBox{width:100%;max-width:1400px}
+  #studentBox,#adminBox{width:100%;max-width:1400px}#studentBox.course-open .oaChrome{display:none}
   
 input,textarea{width:90%;padding:12px;margin:8px;border-radius:10px;border:none}
 button{padding:12px 25px;background:#f5c518;color:#000;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
@@ -56,7 +56,7 @@ button{padding:12px 25px;background:#f5c518;color:#000;border:none;border-radius
 </div>
 </div>
 <div id="studentBox" class="hidden">
-<div style="text-align:center;padding:26px 16px 18px;border-bottom:1px solid rgba(201,162,39,.25);margin-bottom:20px"><div style="width:64px;height:64px;margin:0 auto 10px;border:2px solid #c9a227;border-radius:50%;background:rgba(201,162,39,.08);display:flex;align-items:center;justify-content:center;font-size:30px">🎓</div><div style="font-size:24px;font-weight:bold;color:#f8fafc">أكاديمية <span style="color:#e7c65a">عمر</span> للمدرسة</div><div style="margin-top:6px;color:#aeb8c8;font-size:16px">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</div></div><h2>أهلاً فيك 👋</h2>
+<div class="oaChrome" style="text-align:center;padding:26px 16px 18px;border-bottom:1px solid rgba(201,162,39,.25);margin-bottom:20px"><div style="width:64px;height:64px;margin:0 auto 10px;border:2px solid #c9a227;border-radius:50%;background:rgba(201,162,39,.08);display:flex;align-items:center;justify-content:center;font-size:30px">🎓</div><div style="font-size:24px;font-weight:bold;color:#f8fafc">أكاديمية <span style="color:#e7c65a">عمر</span> للمدرسة</div><div style="margin-top:6px;color:#aeb8c8;font-size:16px">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</div></div><h2 class="oaChrome">أهلاً فيك 👋</h2>
 <div id="courses"></div>
   <div id="courseView" class="hidden">
     <button class="backBtn" onclick="closeCourse()">رجوع</button>
@@ -64,7 +64,7 @@ button{padding:12px 25px;background:#f5c518;color:#000;border:none;border-radius
         <div id="courseWrap"><div id="courseContent"></div><div id="watermark"></div></div>
   </div>
           
-<button onclick="logout()">خروج</button><div style="text-align:center;padding:20px 16px 28px;border-top:1px solid rgba(201,162,39,.25);margin-top:24px"><div style="color:#e7c65a;font-size:16px;font-weight:bold">كل سؤال تحلّه اليوم، خطوة نحو نجاحك غدًا</div><div style="margin-top:6px;color:#aeb8c8;font-size:13px">إعداد: عمر البشير © 2026</div></div>
+<button class="oaChrome" onclick="logout()">خروج</button><div class="oaChrome" style="text-align:center;padding:20px 16px 28px;border-top:1px solid rgba(201,162,39,.25);margin-top:24px"><div style="color:#e7c65a;font-size:16px;font-weight:bold">كل سؤال تحلّه اليوم، خطوة نحو نجاحك غدًا</div><div style="margin-top:6px;color:#aeb8c8;font-size:13px">إعداد: عمر البشير © 2026</div></div>
 </div>
 <div id="adminBox" class="hidden">
 <h2>لوحة المدير - عمر</h2>
@@ -176,7 +176,7 @@ async function loadCourses(){try{window._courses=window._courses||{};if(!window.
   function oaShim(map){const data=JSON.stringify(map).replace(/</g,String.fromCharCode(92)+"u003c");return "<script>(function(){var store="+data+";function send(m){try{parent.postMessage(m,'*');}catch(e){}}var ls={getItem:function(k){return Object.prototype.hasOwnProperty.call(store,k)?store[k]:null;},setItem:function(k,v){store[k]=String(v);send({oa:'oa-save',key:String(k),value:String(v)});},removeItem:function(k){delete store[k];send({oa:'oa-remove',key:String(k)});},clear:function(){store={};send({oa:'oa-clear'});},key:function(i){var ks=Object.keys(store);return i<ks.length?ks[i]:null;}};Object.defineProperty(ls,'length',{get:function(){return Object.keys(store).length;}});try{Object.defineProperty(window,'localStorage',{value:ls,configurable:true});}catch(e){try{window.localStorage=ls;}catch(e2){}}try{Object.defineProperty(window,'sessionStorage',{value:ls,configurable:true});}catch(e){try{window.sessionStorage=ls;}catch(e2){}}})();<\/script>";}
   function oaInject(html,map){const shim=oaShim(map);const meta=html.match(/<meta[^>]*charset[^>]*>/i);if(meta)return html.replace(meta[0],meta[0]+shim);if(/<head[^>]*>/i.test(html))return html.replace(/<head[^>]*>/i,m=>m+shim);if(/<html[^>]*>/i.test(html))return html.replace(/<html[^>]*>/i,m=>m+shim);return shim+html;}
   window.addEventListener("message",e=>{const f=document.querySelector("#courseContent iframe");if(!f||e.source!==f.contentWindow)return;const m=e.data;if(!m||typeof m!=="object")return;const id=window._oaCourseId;if(!id)return;const map=oaLoadStore(id);if(m.oa==="oa-save"&&typeof m.key==="string"&&typeof m.value==="string"&&m.value.length<600000){map[m.key]=m.value;oaSaveStore(id,map);}else if(m.oa==="oa-remove"&&typeof m.key==="string"){delete map[m.key];oaSaveStore(id,map);}else if(m.oa==="oa-clear"){oaSaveStore(id,{});}});
-  window.openCourse=async(id)=>{
+  window.openCourse=async(id)=>{document.getElementById("studentBox").classList.add("course-open");
     let c=window._courses[id]||{};
     document.getElementById("courseViewTitle").innerText=c.title||"";
     document.getElementById("courses").classList.add("hidden");
@@ -201,7 +201,7 @@ async function loadCourses(){try{window._courses=window._courses||{};if(!window.
       wsp("50%","9px","translate(-50%,-50%) rotate(-90deg)");wsp("50%","calc(100% - 9px)","translate(-50%,-50%) rotate(-90deg)");wsp("50%","50%","translate(-50%,-50%) rotate(-30deg)","13px",".16","#334155");
     }catch(e){box.innerHTML="<p>حدث خطأ أثناء تحميل الدورة: "+e.message+"</p>";}
   }
-  window.closeCourse=()=>{
+  window.closeCourse=()=>{document.getElementById("studentBox").classList.remove("course-open");
     window._oaCourseId=null;document.getElementById("courseContent").innerHTML=""; document.getElementById("watermark").innerHTML="";
     document.getElementById("courseView").classList.add("hidden");
     document.getElementById("courses").classList.remove("hidden");
