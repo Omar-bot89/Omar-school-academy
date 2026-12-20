@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أكاديمية عمر لشهادتي التاسع والبكالوريا</title>
+<style>
+*{box-sizing:border-box}
+  body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(1000px 600px at 50% -10%,#1e293b,#020617 70%);color:#e2e8f0;text-align:center;padding:10px;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+  #authBox{background:rgba(15,23,42,.85);border:1px solid rgba(245,197,66,.25);border-radius:22px;padding:42px 36px;max-width:420px;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .logo{width:76px;height:76px;border:2px solid #f5c542;background:rgba(245,197,66,.08);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:34px}
+  #authBox h1{font-size:28px;color:#f8fafc;margin:0 0 8px}.gold{color:#f5c542}
+  .subtitle{color:#94a3b8;font-size:15px;margin:0 0 26px}
+  #authBox label{display:block;text-align:right;font-weight:bold;color:#cbd5e1;font-size:14px;margin:14px 0 6px}
+  #authBox input{width:100%;background:#0b1220;border:1.5px solid #334155;border-radius:12px;padding:13px 15px;font-size:16px;color:#f1f5f9;direction:ltr;text-align:left;outline:none;margin:0}
+  #authBox input:focus{border-color:#f5c542;box-shadow:0 0 0 4px rgba(245,197,66,.15)}
+  .mainBtn{width:100%;background:linear-gradient(135deg,#f5c542,#d97706);color:#1c1206;font-weight:bold;font-size:17px;border:none;border-radius:12px;padding:14px;box-shadow:0 12px 26px rgba(217,119,6,.35);cursor:pointer;margin-top:20px}
+  .linkBtn{background:none;border:none;color:#f5c542;font-weight:bold;cursor:pointer;font-size:15px;padding:6px}
+  #msg{color:#fca5a5;font-size:14px;min-height:20px;margin:14px 0 0}
+  .toggle{border-top:1px solid #1e293b;margin-top:20px;padding-top:16px;color:#94a3b8;font-size:14px}
+  .note{background:rgba(245,197,66,.07);border:1px solid rgba(245,197,66,.3);color:#fde68a;border-radius:11px;padding:10px;font-size:13px;margin-top:18px}
+  #studentBox,#adminBox{width:100%;max-width:1400px}#studentBox.course-open .oaChrome{display:none}
+  
+input,textarea{width:90%;padding:12px;margin:8px;border-radius:10px;border:none}
+button{padding:12px 25px;background:#f5c518;color:#000;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+.card{background:rgba(15,23,42,.85);border:1px solid rgba(245,197,66,.25);padding:20px;border-radius:15px;margin:15px 0;text-align:right;color:#e2e8f0}
+  .courseCard{cursor:pointer}.courseCard h3{color:#f8fafc;margin:0 0 10px}
+  .openHint{color:#f5c542;font-weight:bold;margin:0}
+  .openBtn{display:inline-block;background:linear-gradient(135deg,#f5c542,#d97706);color:#1c1206;font-weight:bold;padding:12px 22px;border-radius:12px;text-decoration:none}
+  .backBtn{background:none;border:1px solid rgba(245,197,66,.4);color:#f5c542;font-weight:bold;padding:6px 20px;border-radius:12px;cursor:pointer;margin-bottom:6px}
+  #courseView{text-align:right}#courseViewTitle{color:#f8fafc;margin:2px 0 8px;font-size:20px}
+  .lessonBox{background:#fff;color:#111;border-radius:14px;padding:18px;overflow-wrap:break-word}.lessonBox a{color:#b45309;font-weight:bold}
+  #courseContent iframe{width:100%;height:92vh;border:0;border-radius:14px;background:#fff}.openRow{text-align:center;margin-top:14px}
+  #courseWrap{position:relative;padding:18px;background:#0b1220;border:1px solid rgba(245,197,66,.25);border-radius:16px}
+  #courseContent{user-select:none;-webkit-user-select:none}
+  #watermark{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+  #watermark span{position:absolute;transform-origin:0 50%;color:#f5c542;opacity:.55;font-size:12px;font-weight:bold;white-space:nowrap;letter-spacing:1px}
+  
+.hidden{display:none}.oaTabs{display:flex;gap:8px;justify-content:center;margin:14px 0;flex-wrap:wrap}.oaTabBtn{background:#0b1220;color:#cbd5e1;border:1px solid #334155;border-radius:12px;padding:10px 22px;font-weight:bold}.oaTabBtn.oaTabOn{background:linear-gradient(135deg,#f5c542,#d97706);color:#1c1206;border-color:#f5c542}.oaSec{margin:12px auto;max-width:900px;text-align:right}.oaSecHead{background:rgba(15,23,42,.85);border:1px solid rgba(245,197,66,.25);border-radius:12px;padding:12px 16px;font-weight:bold;color:#f8fafc;cursor:pointer}.oaSecBody{padding:8px 4px}.oaCount{background:#f5c542;color:#1c1206;border-radius:999px;padding:1px 9px;font-size:13px;margin:0 4px}.oaBadgeHide{background:#7f1d1d;color:#fecaca;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:bold}.oaArrow{color:#f5c542}select{width:90%;padding:12px;margin:8px;border-radius:10px;background:#0b1220;color:#f1f5f9;border:1.5px solid #334155}.chk{display:inline-block;margin:4px 8px;color:#e2e8f0}
+</style>
+</head>
+<body>
+<div id="authBox">
+<div class="logo">🎓</div>
+  <h1>أكاديمية <span class="gold">عمر</span> لشهادتي التاسع والبكالوريا</h1>
+<p class="subtitle">بوابتك إلى التفوق في شهادتي التاسع والبكالوريا</p>
+<label>البريد الإلكتروني</label>
+<input id="email" placeholder="الإيميل">
+  <label>كلمة المرور</label>
+<input id="password" type="password" placeholder="كلمة السر">
+<button class="mainBtn" onclick="login()">دخول</button>
+<button class="linkBtn" onclick="resetPassword()">نسيت كلمة المرور؟</button>
+<p id="msg"></p>
+<div class="toggle">ليس لديك حساب؟ <button class="linkBtn" onclick="register()">إنشاء حساب جديد</button>
+  <div class="note">الدخول متاح للطلاب المسجّلين من إدارة الأكاديمية فقط</div>
+</div>
+</div>
+<div id="studentBox" class="hidden">
+<div class="oaChrome" style="text-align:center;padding:26px 16px 18px;border-bottom:1px solid rgba(201,162,39,.25);margin-bottom:20px"><div style="width:64px;height:64px;margin:0 auto 10px;border:2px solid #c9a227;border-radius:50%;background:rgba(201,162,39,.08);display:flex;align-items:center;justify-content:center;font-size:30px">🎓</div><div style="font-size:24px;font-weight:bold;color:#f8fafc">أكاديمية <span style="color:#e7c65a">عمر</span> لشهادتي التاسع والبكالوريا</div><div style="margin-top:6px;color:#aeb8c8;font-size:16px">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</div></div><h2 class="oaChrome">أهلاً فيك 👋</h2>
+<div id="courses"></div>
+  <div id="courseView" class="hidden">
+    <button class="backBtn" onclick="closeCourse()">رجوع</button>
+      <h2 id="courseViewTitle"></h2>
+        <div id="courseWrap"><div id="courseContent"></div><div id="watermark"></div></div>
+  </div>
+          
+<button class="oaChrome" onclick="logout()">خروج</button><div class="oaChrome" style="text-align:center;padding:20px 16px 28px;border-top:1px solid rgba(201,162,39,.25);margin-top:24px"><div style="color:#e7c65a;font-size:16px;font-weight:bold">كل سؤال تحلّه اليوم، خطوة نحو نجاحك غدًا</div><div style="margin-top:6px;color:#aeb8c8;font-size:13px">إعداد: عمر البشير © 2026</div></div>
+</div>
+<div id="adminBox" class="hidden">
+<h2>لوحة المدير - عمر</h2><div class="oaTabs"><button class="oaTabBtn oaTabOn" id="tabBtnCourses" onclick="oaTab('Courses')">الدورات</button><button class="oaTabBtn" id="tabBtnGroups" onclick="oaTab('Groups')">المجموعات</button><button class="oaTabBtn" id="tabBtnStudents" onclick="oaTab('Students')">الطلاب</button></div><div id="tabCourses">
+
+
+
+
+  <div class="oaSec"><div class="oaSecHead" onclick="oaToggleSec(this)">رفع ملف اختبار HTML <span class="oaArrow">▾</span></div><div class="oaSecBody">
+  <input id="importTitle" placeholder="عنوان الدورة (اختياري)">
+  <input id="importFile" type="file" accept=".html">
+  <button onclick="importHtml()">رفع ونشر</button>
+  <p id="importMsg"></p></div></div>
+<div class="oaSec"><div class="oaSecHead" onclick="oaToggleSec(this)">الدورات الحالية <span class="oaCount" id="cntCourses"></span> <span class="oaArrow">▾</span></div><div class="oaSecBody">
+<div id="adminCourses"></div></div></div></div><div id="tabGroups" class="hidden">
+<div class="oaSec"><div class="oaSecHead" onclick="oaToggleSec(this)">مجموعات الطلاب <span class="oaCount" id="cntGroups"></span> <span class="oaArrow">▾</span></div><div class="oaSecBody"><input id="groupName" placeholder="اسم المجموعة"><div id="groupCourseChecks"></div><button onclick="addGroup()">إنشاء مجموعة</button><p id="groupMsg"></p><div id="groupsList"></div></div></div></div><div id="tabStudents" class="hidden"><input id="studentSearch" placeholder="ابحث بالبريد الإلكتروني" oninput="oaFilterStudents()"><div class="oaSec"><div class="oaSecHead" onclick="oaToggleSec(this)">الطلاب المسجلون <span class="oaCount" id="cntStudents"></span> <span class="oaArrow">▾</span></div><div class="oaSecBody">
+<div id="studentsList"></div></div></div>
+<div class="oaSec"><div class="oaSecHead" onclick="oaToggleSec(this)">الطلاب المسموح لهم <span class="oaCount" id="cntInvites"></span> <span class="oaArrow">▾</span></div><div class="oaSecBody">
+<input id="inviteEmail" placeholder="إيميل الطالب"><select id="inviteGroup"></select>
+<button onclick="addInvite()">السماح بالدخول</button>
+<p id="inviteMsg"></p>
+<div id="invitesList"></div></div></div></div>
+<button onclick="logout()">خروج</button>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, getDocsFromServer, getDoc, deleteDoc, doc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider, getToken } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app-check.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA-7vZt3dCgxDuLprt8S4Ke5Ddv2UWsOgw",
+  authDomain: "omar-school-academy.firebaseapp.com",
+  projectId: "omar-school-academy",
+  storageBucket: "omar-school-academy.firebasestorage.app",
+  messagingSenderId: "747470130681",
+  appId: "1:747470130681:web:5efe99cacdcc2773694128"
+};
+
+const app = initializeApp(firebaseConfig);
+let appCheck=null;try{appCheck=initializeAppCheck(app,{provider: new ReCaptchaEnterpriseProvider("6Lf1sksuAAAAAPD84KZeeuocYm63sDPSPiK1s4H6"),
+  isTokenAutoRefreshEnabled: true
+});}catch(e){console.error(e);}
+const auth = getAuth(app);
+const db = getFirestore(app);
+const ADMIN_EMAIL = "mr.omarbashir89@gmail.com";
+
+window.register = async () => {
+  try{
+    await createUserWithEmailAndPassword(auth, email.value, password.value);
+
+    document.getElementById("msg").innerText="تم التسجيل بنجاح ✅";
+  }catch(e){ document.getElementById("msg").innerText=e.message; }
+}
+window.login = async () => {
+  const msgEl=document.getElementById("msg");
+  const emailValue=document.getElementById("email").value.trim();
+  const passwordValue=document.getElementById("password").value;
+  try{ await signInWithEmailAndPassword(auth, emailValue, passwordValue); }
+  catch(e){
+    const code=(e&&e.code)||"";
+    const messages={
+      "auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة. تحقق منهما ثم حاول مرة واحدة.",
+      "auth/wrong-password":"البريد أو كلمة المرور غير صحيحة. تحقق منهما ثم حاول مرة واحدة.",
+      "auth/user-not-found":"البريد أو كلمة المرور غير صحيحة. تحقق منهما ثم حاول مرة واحدة.",
+      "auth/invalid-email":"صيغة البريد الإلكتروني غير صحيحة.",
+      "auth/too-many-requests":"محاولات كثيرة. انتظر 30 دقيقة ثم حاول مرة واحدة.",
+      "auth/network-request-failed":"تعذر الاتصال. تحقق من الإنترنت وحاول من متصفح Safari.",
+      "auth/user-disabled":"هذا الحساب موقوف. تواصل مع إدارة الأكاديمية."
+    };
+    msgEl.innerText=messages[code]||("حدث خطأ أثناء الدخول. أرسل لقطة شاشة للإدارة. رمز الخطأ: "+(code||"غير معروف"));
+  }
+}
+window.logout = async () => { await signOut(auth); location.reload(); }
+  window.importHtml=async ()=>{
+    const f=document.getElementById("importFile").files[0];
+    const msg=document.getElementById("importMsg");
+    if(!f){msg.innerText="اختر ملف HTML أولًا";return;}
+    if(f.size>950*1024){msg.innerText="الملف كبير جدًا (الحد 950KB)";return;}
+    try{
+      const text=await f.text();
+      if(!text.includes("<")){msg.innerText="الملف لا يبدو HTML";return;}
+      let t=document.getElementById("importTitle").value.trim();
+      if(!t){const m=text.match(/<title[^>]*>([^<]*)<\/title>/i); t=m?m[1].trim():f.name.replace(/\.html?$/i,"");}
+      await addDoc(collection(db,"courses"),{title:t,html:text});
+      msg.innerText="✅ تم رفع الدورة ونشرها";
+      loadCourses();
+    }catch(e){msg.innerText=e.message;}
+  }
+  const FSREST="https://firestore.googleapis.com/v1/projects/omar-school-academy/databases/(default)/documents";
+  async function fsHeaders(){const idt=await auth.currentUser.getIdToken();let act={token:""};try{if(appCheck)act=await getToken(appCheck);}catch(e){}const h={Authorization:"Bearer "+idt};if(act.token)h["X-Firebase-AppCheck"]=act.token;return h;}
+  async function restList(col,mask){const h=await fsHeaders();let out=[];let pt="";
+                                    do{const r=await fetch(FSREST+"/"+col+"?pageSize=100&mask.fieldPaths="+mask+(pt?"&pageToken="+encodeURIComponent(pt):""),{headers:h});const j=await r.json();if(j.error)throw new Error(j.error.message||("HTTP "+r.status));(j.documents||[]).forEach(d=>out.push(d));pt=j.nextPageToken||"";}while(pt);return out;}
+  async function restGet(col,id){const h=await fsHeaders();const r=await fetch(FSREST+"/"+col+"/"+encodeURIComponent(id),{headers:h});const j=await r.json();if(j.error)throw new Error(j.error.message||("HTTP "+r.status));return j;}
+  function sv(d,f){return d&&d.fields&&d.fields[f]?(d.fields[f].stringValue||""):"";}
+  function docId(d){return d.name.split("/").pop();}function fv(d,f){return d&&d.fields?d.fields[f]:undefined;}function bv(d,f){const v=fv(d,f);return v&&typeof v.booleanValue==="boolean"?v.booleanValue:undefined;}function nv(d,f){const v=fv(d,f);if(!v)return undefined;if(typeof v.integerValue!=="undefined")return parseInt(v.integerValue);if(typeof v.doubleValue!=="undefined")return v.doubleValue;return undefined;}function oaSortCourses(arr){return arr.map((c,i)=>[c,i]).sort((a,b)=>{const oa=a[0].order==null?Infinity:a[0].order;const ob=b[0].order==null?Infinity:b[0].order;return (oa-ob)||(a[1]-b[1]);}).map(x=>x[0]);}window.oaTab=(name)=>{["Courses","Groups","Students"].forEach(n=>{document.getElementById("tab"+n).classList.toggle("hidden",n!==name);document.getElementById("tabBtn"+n).classList.toggle("oaTabOn",n===name);});};window.oaToggleSec=(head)=>{const body=head.nextElementSibling;const closed=body.classList.toggle("hidden");const ar=head.querySelector(".oaArrow");if(ar)ar.textContent=closed?"▸":"▾";};function oaBadges(){const set=(id,n)=>{const e=document.getElementById(id);if(e)e.textContent=n;};const cnt=id=>{const e=document.getElementById(id);return e?e.querySelectorAll(":scope > .card").length:0;};set("cntCourses",cnt("adminCourses"));set("cntGroups",cnt("groupsList"));set("cntStudents",cnt("studentsList"));set("cntInvites",cnt("invitesList"));}window.oaFilterStudents=()=>{const inp=document.getElementById("studentSearch");const q=(inp?inp.value:"").trim().toLowerCase();["studentsList","invitesList"].forEach(id=>{const box=document.getElementById(id);if(!box)return;[...box.children].forEach(ch=>{const m=ch.textContent.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/);const em=m?m[0].toLowerCase():"";ch.style.display=(!q||em.includes(q))?"":"none";});});};window.oaRenameStart=(id)=>{const s=document.getElementById("ren_"+id);if(!s)return;const t=(window._courses[id]||{}).title||"";s.innerHTML=' <input id="renIn_'+id+'" value="'+t.replace(/"/g,"&quot;")+'"> <button onclick="oaRenameSave(\''+id+'\')">حفظ الاسم</button> <button onclick="oaRenameCancel(\''+id+'\')">إلغاء</button>';const inp=document.getElementById("renIn_"+id);if(inp)inp.focus();};window.oaRenameCancel=(id)=>{const s=document.getElementById("ren_"+id);if(s)s.innerHTML="";};window.oaRenameSave=async(id)=>{const inp=document.getElementById("renIn_"+id);const t=inp?inp.value.trim():"";if(!t){alert("أدخل اسمًا للدورة");return;}try{await updateDoc(doc(db,"courses",id),{title:t});loadCourses();}catch(e){alert(e.message);}};window.oaTogglePub=async(id)=>{const c=window._courses[id]||{};try{await updateDoc(doc(db,"courses",id),{published:c.published===false});loadCourses();}catch(e){alert(e.message);}};window.oaMove=async(id,dir)=>{const ids=(window._adminCourseOrder||[]).slice();const i=ids.indexOf(id);const j=i+dir;if(i<0||j<0||j>=ids.length)return;const tmp=ids[i];ids[i]=ids[j];ids[j]=tmp;try{for(let k=0;k<ids.length;k++){if((window._courses[ids[k]]||{}).order!==k)await updateDoc(doc(db,"courses",ids[k]),{order:k});}loadCourses();}catch(e){alert(e.message);}};
+async function loadCourses(){try{window._courses=window._courses||{};if(!window._isAdmin&&Array.isArray(window._myCourseIds)){const items=[];for(const id of window._myCourseIds){try{const d=await restGet("courses",id);if(bv(d,"published")===false)continue;const t=sv(d,"title");window._courses[id]={title:t,html:sv(d,"html")};items.push({id:id,title:t,order:nv(d,"order")});}catch(e){}}let html="";oaSortCourses(items).forEach(c=>{html+=`<div class="card courseCard" onclick="openCourse('${c.id}')"><h3>${c.title}</h3><p class="openHint">افتح الدورة</p></div>`;});document.getElementById("courses").innerHTML=html||"لا توجد دورات متاحة لحسابك بعد";return;}const docs=await restList("courses","title&mask.fieldPaths=published&mask.fieldPaths=order");
+    let html="";let adminHtml="";window._courses={};const items=docs.map(d=>({id:docId(d),title:sv(d,"title"),published:bv(d,"published"),order:nv(d,"order")}));const sorted=oaSortCourses(items);window._adminCourseOrder=sorted.map(c=>c.id);
+    sorted.forEach((c,idx)=>{
+      const id=c.id;const t=c.title;const hidden=c.published===false;
+      window._courses[id]={title:t,published:c.published,order:c.order};
+      if(!hidden)html+=`<div class="card courseCard" onclick="openCourse('${id}')"><h3>${t}</h3><p class="openHint">افتح الدورة</p></div>`;
+      adminHtml+=`<div class="card" id="ac_${id}"><b>${t}</b>${hidden?' <span class="oaBadgeHide">مخفية</span>':''} <button onclick="oaRenameStart('${id}')">إعادة تسمية</button> <button onclick="oaTogglePub('${id}')">${hidden?"إظهار":"إخفاء"}</button> <button onclick="oaMove('${id}',-1)" ${idx===0?"disabled":""}>▲</button> <button onclick="oaMove('${id}',1)" ${idx===sorted.length-1?"disabled":""}>▼</button> <button onclick="delCourse('${id}')">حذف</button><span id="ren_${id}"></span></div>`;
+  });
+  document.getElementById("courses").innerHTML=html||"لا يوجد دورات بعد";
+  document.getElementById("adminCourses").innerHTML=adminHtml;oaBadges();if(window._isAdmin&&window.renderGroupChecks)renderGroupChecks();
+  }catch(e){
+    document.getElementById("courses").innerHTML="حدث خطأ أثناء تحميل الدورات: "+e.message;
+    document.getElementById("adminCourses").innerHTML="حدث خطأ أثناء تحميل الدورات: "+e.message;
+    if(!window._lcRetry){window._lcRetry=1;setTimeout(loadCourses,3000);}
+  }
+}
+  function linkify(h){return h.split(/(<[^>]+>)/g).map(p=>p.startsWith("<")?p:p.replace(/(https?:\/\/[^\s<>"']+)/g,'<a href="$1" target="_blank" rel="noopener">اضغط هنا</a>')).join("");}
+  // Progress bridge: a sandboxed course iframe (opaque origin) cannot use localStorage,
+  // so quiz progress would be lost on close. The parent page stores progress per student+course
+  // and injects a small storage shim into the course HTML. The iframe stays fully isolated.
+  function oaStoreKey(id){const u=auth.currentUser;return "oa_progress_"+(u?u.uid:"anon")+"_"+id;}
+  function oaLoadStore(id){try{return JSON.parse(localStorage.getItem(oaStoreKey(id))||"{}");}catch(e){return{};}}
+  function oaSaveStore(id,map){try{localStorage.setItem(oaStoreKey(id),JSON.stringify(map));}catch(e){}}
+  function oaShim(map){const data=JSON.stringify(map).replace(/</g,String.fromCharCode(92)+"u003c");return "<script>(function(){var store="+data+";function send(m){try{parent.postMessage(m,'*');}catch(e){}}var ls={getItem:function(k){return Object.prototype.hasOwnProperty.call(store,k)?store[k]:null;},setItem:function(k,v){store[k]=String(v);send({oa:'oa-save',key:String(k),value:String(v)});},removeItem:function(k){delete store[k];send({oa:'oa-remove',key:String(k)});},clear:function(){store={};send({oa:'oa-clear'});},key:function(i){var ks=Object.keys(store);return i<ks.length?ks[i]:null;}};Object.defineProperty(ls,'length',{get:function(){return Object.keys(store).length;}});try{Object.defineProperty(window,'localStorage',{value:ls,configurable:true});}catch(e){try{window.localStorage=ls;}catch(e2){}}try{Object.defineProperty(window,'sessionStorage',{value:ls,configurable:true});}catch(e){try{window.sessionStorage=ls;}catch(e2){}}})();<\/script>";}
+  function oaInject(html,map){const shim=oaShim(map);const meta=html.match(/<meta[^>]*charset[^>]*>/i);if(meta)return html.replace(meta[0],meta[0]+shim);if(/<head[^>]*>/i.test(html))return html.replace(/<head[^>]*>/i,m=>m+shim);if(/<html[^>]*>/i.test(html))return html.replace(/<html[^>]*>/i,m=>m+shim);return shim+html;}
+  window.addEventListener("message",e=>{const f=document.querySelector("#courseContent iframe");if(!f||e.source!==f.contentWindow)return;const m=e.data;if(!m||typeof m!=="object")return;const id=window._oaCourseId;if(!id)return;const map=oaLoadStore(id);if(m.oa==="oa-save"&&typeof m.key==="string"&&typeof m.value==="string"&&m.value.length<600000){map[m.key]=m.value;oaSaveStore(id,map);}else if(m.oa==="oa-remove"&&typeof m.key==="string"){delete map[m.key];oaSaveStore(id,map);}else if(m.oa==="oa-clear"){oaSaveStore(id,{});}});
+  window.openCourse=async(id)=>{document.getElementById("studentBox").classList.add("course-open");
+    let c=window._courses[id]||{};
+    document.getElementById("courseViewTitle").innerText=c.title||"";
+    document.getElementById("courses").classList.add("hidden");
+    document.getElementById("courseView").classList.remove("hidden");
+    window.scrollTo(0,0);
+    const box=document.getElementById("courseContent");
+    box.innerHTML="<p>جاري تحميل الدورة...</p>";
+    try{
+      if(c.html==null){const d=await restGet("courses",id);c={title:sv(d,"title"),html:sv(d,"html")};window._courses[id]=c;document.getElementById("courseViewTitle").innerText=c.title;}
+      let v=(c.html||"").trim();
+      if(v.startsWith("/")&&v.slice(1).startsWith("http"))v=v.slice(1);
+    if(/^https?:\/\/\S+$/.test(v)){
+      window._oaCourseId=null;box.innerHTML='<iframe src="'+v+'" allowfullscreen></iframe><p class="openRow"><a class="openBtn" href="'+v+'" target="_blank" rel="noopener">فتح الدورة</a></p>';
+    }else{
+      window._oaCourseId=id;box.innerHTML='<iframe sandbox="allow-scripts"></iframe>';
+      box.querySelector("iframe").srcdoc=oaInject(v,oaLoadStore(id));
+    }
+    const wm=document.getElementById("watermark"); wm.innerHTML="";
+    const em=(auth.currentUser&&auth.currentUser.email)||"";
+    const wsp=(tp,lf,tr,fs,op,col)=>{const s=document.createElement("span");s.innerText=em;s.style.top=tp;s.style.left=lf;s.style.transform=tr;s.style.transformOrigin="50% 50%";if(fs)s.style.fontSize=fs;if(op)s.style.opacity=op;if(col)s.style.color=col;wm.appendChild(s);};
+      wsp("2px","50%","translateX(-50%)");wsp("calc(100% - 16px)","50%","translateX(-50%)");
+      wsp("50%","9px","translate(-50%,-50%) rotate(-90deg)");wsp("50%","calc(100% - 9px)","translate(-50%,-50%) rotate(-90deg)");wsp("50%","50%","translate(-50%,-50%) rotate(-30deg)","13px",".16","#334155");
+    }catch(e){box.innerHTML="<p>حدث خطأ أثناء تحميل الدورة: "+e.message+"</p>";}
+  }
+  window.closeCourse=()=>{document.getElementById("studentBox").classList.remove("course-open");
+    window._oaCourseId=null;document.getElementById("courseContent").innerHTML=""; document.getElementById("watermark").innerHTML="";
+    document.getElementById("courseView").classList.add("hidden");
+    document.getElementById("courses").classList.remove("hidden");
+  }
+  document.getElementById("courseView").addEventListener("contextmenu",e=>e.preventDefault());
+window.delCourse = async (id) => { await deleteDoc(doc(db,"courses",id)); loadCourses(); }
+async function loadStudents(){
+  try{
+  const snap=await getDocs(collection(db,"students"));const docs=snap.docs;
+    let h="";
+    docs.forEach(d=>{const sd=d.data();h+=`<div class="card">${sd.email} — المجموعة: ${groupName(sd.groupId||"")} <button onclick="delStudent('${d.id}')">حذف الطالب</button></div>`;});
+    document.getElementById("studentsList").innerHTML=h||"لا يوجد طلاب";oaBadges();oaFilterStudents();
+  }catch(e){document.getElementById("studentsList").innerHTML="حدث خطأ أثناء تحميل الطلاب: "+e.message;}
+  
+}
+window.delStudent = async (id) => { await deleteDoc(doc(db,"students",id)); loadStudents(); }
+window.resetPassword=async()=>{
+const emailValue=document.getElementById("email").value.trim();
+  if(!emailValue){document.getElementById("msg").innerText="أدخل الإيميل أولًا";return;}
+  try{await sendPasswordResetEmail(auth,emailValue);}catch(e){}
+  document.getElementById("msg").innerText="إذا كان هذا البريد مسجلًا، فسيصلك رابط لاستعادة كلمة المرور.";
+}
+  window.addInvite=async()=>{
+    const email=document.getElementById("inviteEmail").value.trim().toLowerCase();
+    if(!email.includes("@")||!email.includes(".")){document.getElementById("inviteMsg").innerText="أدخل إيميلًا صحيحًا";return;}
+    try{
+      const gid=document.getElementById("inviteGroup").value;const g=window._groups[gid];await setDoc(doc(db,"invites",email),{email:email,added:new Date().toLocaleString(),groupId:gid,courseIds:g?(g.courseIds||[]):[]});
+      document.getElementById("inviteEmail").value="";
+      document.getElementById("inviteMsg").innerText="✅ تمت إضافة الطالب إلى المسموح لهم";
+      loadInvites();
+    }catch(e){document.getElementById("inviteMsg").innerText=e.message;}
+  }
+    async function loadInvites(){
+      try{
+      const snap=await getDocs(collection(db,"invites"));const docs=snap.docs.map(d=>({id:d.id,data:d.data()}));
+      let h="";
+      docs.forEach(d=>{const gid=d.data.groupId||"";let opts="";Object.keys(window._groups||{}).forEach(g=>{opts+=`<option value="${g}" ${g===gid?"selected":""}>${window._groups[g].name}</option>`;});h+=`<div class="card">${d.data.email} — المجموعة: ${groupName(gid)} <select onchange="setInviteGroup('${d.id}',this.value)">${opts}</select> <button onclick="delInvite('${d.id}')">حذف</button></div>`;});
+      document.getElementById("invitesList").innerHTML=h||"لا يوجد طلاب مسموح لهم بعد";oaBadges();oaFilterStudents();
+      }catch(e){document.getElementById("invitesList").innerHTML="حدث خطأ أثناء تحميل الدعوات: "+e.message;}
+    }
+  window.delInvite=async(id)=>{await deleteDoc(doc(db,"invites",id));loadInvites();};window._groups={};function groupName(gid){return (window._groups[gid]&&window._groups[gid].name)||"بدون مجموعة";}window.renderGroupChecks=function(){const box=document.getElementById("groupCourseChecks");if(!box)return;let h="";Object.keys(window._courses||{}).forEach(id=>{h+=`<label class="chk"><input type="checkbox" class="newGroupCourse" value="${id}"> ${window._courses[id].title||id}</label>`;});box.innerHTML=h||"لا توجد دورات";};async function loadGroups(){try{const snap=await getDocs(collection(db,"groups"));window._groups={};let h="";snap.forEach(d=>{const g=d.data();window._groups[d.id]=g;let checks="";Object.keys(window._courses||{}).forEach(cid=>{checks+=`<label class="chk"><input type="checkbox" class="gc_${d.id}" value="${cid}" ${(g.courseIds||[]).includes(cid)?"checked":""}> ${window._courses[cid].title||cid}</label>`;});h+=`<div class="card"><b>${g.name}</b><div>${checks}</div><button onclick="saveGroupCourses('${d.id}')">حفظ دورات المجموعة</button> <button onclick="delGroup('${d.id}')">حذف المجموعة</button></div>`;});document.getElementById("groupsList").innerHTML=h||"لا توجد مجموعات بعد";oaBadges();const sel=document.getElementById("inviteGroup");if(sel){let o="";Object.keys(window._groups).forEach(gid=>{o+=`<option value="${gid}">${window._groups[gid].name}</option>`;});sel.innerHTML=o;}renderGroupChecks();}catch(e){document.getElementById("groupsList").innerHTML="حدث خطأ أثناء تحميل المجموعات: "+e.message;}}window.addGroup=async()=>{const name=document.getElementById("groupName").value.trim();const msg=document.getElementById("groupMsg");if(!name){msg.innerText="أدخل اسم المجموعة";return;}const ids=[...document.querySelectorAll(".newGroupCourse:checked")].map(x=>x.value);try{await addDoc(collection(db,"groups"),{name:name,courseIds:ids,created:new Date().toLocaleString()});document.getElementById("groupName").value="";msg.innerText="✅ تم إنشاء المجموعة";loadGroups();}catch(e){msg.innerText=e.message;}};window.saveGroupCourses=async(gid)=>{const ids=[...document.querySelectorAll(".gc_"+gid+":checked")].map(x=>x.value);const msg=document.getElementById("groupMsg");try{await updateDoc(doc(db,"groups",gid),{courseIds:ids});const inv=await getDocs(collection(db,"invites"));for(const d of inv.docs){if(d.data().groupId===gid)await updateDoc(doc(db,"invites",d.id),{courseIds:ids});}const stu=await getDocs(collection(db,"students"));for(const d of stu.docs){if(d.data().groupId===gid)await updateDoc(doc(db,"students",d.id),{courseIds:ids});}msg.innerText="✅ تم تحديث دورات المجموعة ونشرها على الطلاب";loadGroups();loadInvites();loadStudents();}catch(e){msg.innerText=e.message;}};window.delGroup=async(gid)=>{const msg=document.getElementById("groupMsg");try{const inv=await getDocs(collection(db,"invites"));const stu=await getDocs(collection(db,"students"));const inUse=inv.docs.some(d=>d.data().groupId===gid)||stu.docs.some(d=>d.data().groupId===gid);if(inUse){msg.innerText="لا يمكن حذف مجموعة مستخدمة من طلاب أو دعوات؛ انقلهم أولًا إلى مجموعة أخرى";return;}await deleteDoc(doc(db,"groups",gid));msg.innerText="✅ تم حذف المجموعة";loadGroups();}catch(e){msg.innerText=e.message;}};window.setInviteGroup=async(email,gid)=>{try{const g=window._groups[gid];const ids=g?(g.courseIds||[]):[];await updateDoc(doc(db,"invites",email),{groupId:gid,courseIds:ids});const stu=await getDocs(collection(db,"students"));for(const d of stu.docs){if((d.data().email||"").toLowerCase()===email)await updateDoc(doc(db,"students",d.id),{groupId:gid,courseIds:ids});}loadInvites();loadStudents();}catch(e){document.getElementById("inviteMsg").innerText=e.message;}};
+    onAuthStateChanged(auth,async (user)=>{
+  if(!user) return;
+  document.getElementById("authBox").classList.add("hidden");
+
+  if(user.email===ADMIN_EMAIL){
+    document.getElementById("adminBox").classList.remove("hidden");window._isAdmin=true;await loadCourses();await loadGroups();
+    loadStudents();
+    loadCourses();
+    loadInvites();
+  } else {
+    const studentRef=doc(db,"students",user.uid);
+    let snap=null;
+    try{snap=await getDoc(studentRef);}catch(e){}
+    if(snap&&snap.exists()){const sd=snap.data();window._myCourseIds=Array.isArray(sd.courseIds)?sd.courseIds:null;}if(!snap||!snap.exists()){
+      try{
+        const sdata={email:user.email,created:new Date().toLocaleString()};try{const inv=await getDoc(doc(db,"invites",user.email.toLowerCase()));if(inv.exists()){const iv=inv.data();if(Array.isArray(iv.courseIds)){sdata.groupId=iv.groupId||"";sdata.courseIds=iv.courseIds;}}}catch(e){}await setDoc(studentRef,sdata);window._myCourseIds=Array.isArray(sdata.courseIds)?sdata.courseIds:null;
+      }catch(e){
+        document.getElementById("authBox").classList.remove("hidden");
+        document.getElementById("msg").innerText="هذا البريد غير مسجل في قائمة الطلاب المسموح لهم. تواصل مع إدارة الأكاديمية للسماح لك بالدخول.";
+        await signOut(auth);
+        return;
+      }
+    }
+    
+    document.getElementById("studentBox").classList.remove("hidden");
+    loadCourses();
+  }
+});
+</script>
+</body>
+</html>
