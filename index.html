@@ -111,31 +111,41 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const ADMIN_EMAIL = "mr.omarbashir89@gmail.com";
 
+
+async function ensureAppCheckToken(){
+  if(!appCheck) return false;
+  try{ const t=await getToken(appCheck,false); if(t&&t.token) return true; }catch(e){}
+  try{ await new Promise(r=>setTimeout(r,800)); const t2=await getToken(appCheck,true); return !!(t2&&t2.token); }catch(e){ return false; }
+}
+function authErrorMessage(e){
+  const code=(e&&e.code)||"";
+  if(code.indexOf("app-check")>-1) return "فحص الحماية لم يكتمل داخل هذا المتصفح. افتح الرابط في متصفح Safari أو Chrome ثم سجّل الدخول.";
+  const messages={
+    "auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة. تحقق منهما ثم حاول مرة واحدة.",
+    "auth/wrong-password":"البريد أو كلمة المرور غير صحيحة. تحقق منهما ثم حاول مرة واحدة.",
+    "auth/user-not-found":"البريد أو كلمة المرور غير صحيحة. تحقق منهما ثم حاول مرة واحدة.",
+    "auth/invalid-email":"صيغة البريد الإلكتروني غير صحيحة.",
+    "auth/too-many-requests":"محاولات كثيرة. انتظر 30 دقيقة ثم حاول مرة واحدة.",
+    "auth/network-request-failed":"تعذر الاتصال. تحقق من الإنترنت وحاول من متصفح Safari.",
+    "auth/user-disabled":"هذا الحساب موقوف. تواصل مع إدارة الأكاديمية."
+  };
+  return messages[code]||("حدث خطأ أثناء الدخول. أرسل لقطة شاشة للإدارة. رمز الخطأ: "+(code||"غير معروف"));
+}
+
 window.register = async () => {
   try{
-    await createUserWithEmailAndPassword(auth, email.value, password.value);
-
+    await ensureAppCheckToken();
+    await createUserWithEmailAndPassword(auth, email.value.trim(), password.value);
     document.getElementById("msg").innerText="تم التسجيل بنجاح ✅";
-  }catch(e){ document.getElementById("msg").innerText=e.message; }
+  }catch(e){ document.getElementById("msg").innerText=authErrorMessage(e); }
 }
 window.login = async () => {
   const msgEl=document.getElementById("msg");
   const emailValue=document.getElementById("email").value.trim();
   const passwordValue=document.getElementById("password").value;
+  await ensureAppCheckToken();
   try{ await signInWithEmailAndPassword(auth, emailValue, passwordValue); }
-  catch(e){
-    const code=(e&&e.code)||"";
-    const messages={
-      "auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة. تحقق منهما ثم حاول مرة واحدة.",
-      "auth/wrong-password":"البريد أو كلمة المرور غير صحيحة. تحقق منهما ثم حاول مرة واحدة.",
-      "auth/user-not-found":"البريد أو كلمة المرور غير صحيحة. تحقق منهما ثم حاول مرة واحدة.",
-      "auth/invalid-email":"صيغة البريد الإلكتروني غير صحيحة.",
-      "auth/too-many-requests":"محاولات كثيرة. انتظر 30 دقيقة ثم حاول مرة واحدة.",
-      "auth/network-request-failed":"تعذر الاتصال. تحقق من الإنترنت وحاول من متصفح Safari.",
-      "auth/user-disabled":"هذا الحساب موقوف. تواصل مع إدارة الأكاديمية."
-    };
-    msgEl.innerText=messages[code]||("حدث خطأ أثناء الدخول. أرسل لقطة شاشة للإدارة. رمز الخطأ: "+(code||"غير معروف"));
-  }
+  catch(e){ msgEl.innerText=authErrorMessage(e); }
 }
 window.logout = async () => { await signOut(auth); location.reload(); }
   window.importHtml=async ()=>{
