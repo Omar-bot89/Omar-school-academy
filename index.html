@@ -119,8 +119,23 @@ window.register = async () => {
   }catch(e){ document.getElementById("msg").innerText=e.message; }
 }
 window.login = async () => {
-  try{ await signInWithEmailAndPassword(auth, email.value, password.value); }
-  catch(e){ document.getElementById("msg").innerText="خطأ بالدخول"; }
+  const msgEl=document.getElementById("msg");
+  const emailValue=document.getElementById("email").value.trim();
+  const passwordValue=document.getElementById("password").value;
+  try{ await signInWithEmailAndPassword(auth, emailValue, passwordValue); }
+  catch(e){
+    const code=(e&&e.code)||"";
+    const messages={
+      "auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة. تحقق منهما ثم حاول مرة واحدة.",
+      "auth/wrong-password":"البريد أو كلمة المرور غير صحيحة. تحقق منهما ثم حاول مرة واحدة.",
+      "auth/user-not-found":"البريد أو كلمة المرور غير صحيحة. تحقق منهما ثم حاول مرة واحدة.",
+      "auth/invalid-email":"صيغة البريد الإلكتروني غير صحيحة.",
+      "auth/too-many-requests":"محاولات كثيرة. انتظر 30 دقيقة ثم حاول مرة واحدة.",
+      "auth/network-request-failed":"تعذر الاتصال. تحقق من الإنترنت وحاول من متصفح Safari.",
+      "auth/user-disabled":"هذا الحساب موقوف. تواصل مع إدارة الأكاديمية."
+    };
+    msgEl.innerText=messages[code]||("حدث خطأ أثناء الدخول. أرسل لقطة شاشة للإدارة. رمز الخطأ: "+(code||"غير معروف"));
+  }
 }
 window.logout = async () => { await signOut(auth); location.reload(); }
   window.importHtml=async ()=>{
